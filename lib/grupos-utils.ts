@@ -17,6 +17,12 @@ export function numeroDoGrupo(numero: string | null | undefined): number {
   return m ? parseInt(m[0], 10) : Number.MAX_SAFE_INTEGER;
 }
 
+// Número uniforme para mostrar em listas impressas: "GEB-04", "004" e "4" -> "004".
+export function numeroExibicao(numero: string | null | undefined): string {
+  const m = (numero ?? '').match(/\d+/);
+  return m ? m[0].replace(/^0+(?=\d)/, '').padStart(3, '0') : (numero ?? '—');
+}
+
 // Ordem crescente pelo número (GEB 2 antes de GEB 10, e não o contrário).
 export function ordenarGrupos<T extends { numero_grupo?: string | null }>(grupos: T[]): T[] {
   return [...grupos].sort((a, b) => {
